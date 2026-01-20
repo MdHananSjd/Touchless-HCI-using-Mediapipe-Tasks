@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI World</title>
+<style>
+/* ===== GLOBAL STYLES ===== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: #0d0d0d;
+    color: #00ffcc;
+    overflow-x: hidden;
+}
+
+a {
+    color: #00ffcc;
+    text-decoration: none;
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0;
+    z-index: 100;
+}
+
+header nav a {
+    margin: 0 2rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+header nav a:hover {
+    color: #ff00ff;
+}
+
+/* ===== PAGES USING :TARGET ===== */
+section {
+    width: 100%;
+    height: 100vh;
+    display: none;
+    padding-top: 80px;
+    text-align: center;
+    transition: opacity 1s;
+}
+
+section:target {
+    display: block;
+    animation: fadein 1s;
+}
+
+@keyframes fadein {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* ===== LANDING PAGE ===== */
+#home {
+    display: block; /* default page */
+    background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#home h1 {
+    font-size: 4rem;
+    margin: 0;
+    background: linear-gradient(90deg, #00ffcc, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;}
+    to {text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff;}
+}
+
+#home p {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    color: #fff;
+}
+
+/* ===== ABOUT PAGE ===== */
+#about {
+    background: radial-gradient(circle, #0f2027, #203a43, #2c5364);
+    color: #00ffcc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#about h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+#about p {
+    max-width: 700px;
+    line-height: 1.8;
+    font-size: 1.2rem;
+}
+
+/* ===== PROJECTS PAGE ===== */
+#projects {
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#projects h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    width: 90%;
+    max-width: 1000px;
+}
+
+.project-card {
+    background: rgba(0,0,0,0.7);
+    padding: 2rem;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffcc;
+}
+
+.project-card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.project-card p {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* ===== CONTACT PAGE ===== */
+#contact {
+    background: linear-gradient(45deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#contact h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+}
+
+#contact form {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+}
+
+#contact input, #contact textarea {
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+#contact button {
+    padding: 1rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #00ffcc, #ff00ff);
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#contact button:hover {
+    transform: scale(1.05);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.85);
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+/* ===== SCROLL EFFECT ===== */
+body::before {
+    content: '';
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: repeating-radial-gradient(circle, rgba(255,255,255,0.05) 0 1px, transparent 1px 20px);
+    z-index: -1;
+    animation: rotate 60s linear infinite;
+}
+
+@keyframes rotate {
+    from {transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About AI</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="home">
+    <h1>AI WORLD</h1>
+    <p>Explore the infinite possibilities of Artificial Intelligence.</p>
+</section>
+
+<section id="about">
+    <h2>About AI</h2>
+    <p>
+        Artificial Intelligence (AI) is the simulation of human intelligence processes by machines, especially computer systems. 
+        These processes include learning, reasoning, and self-correction. AI is revolutionizing industries from healthcare to entertainment.
+    </p>
+</section>
+
+<section id="projects">
+    <h2>AI Projects</h2>
+    <div class="project-grid">
+        <div class="project-card">
+            <h3>Neural Networks</h3>
+            <p>Deep learning models capable of recognizing patterns and making predictions with high accuracy.</p>
+        </div>
+        <div class="project-card">
+            <h3>AI Chatbots</h3>
+            <p>Interactive conversational agents that can answer questions and provide assistance 24/7.</p>
+        </div>
+        <div class="project-card">
+            <h3>Computer Vision</h3>
+            <p>Systems that can understand and interpret visual data from the world, from photos to live video feeds.</p>
+        </div>
+        <div class="project-card">
+            <h3>Generative AI</h3>
+            <p>AI models that can create text, images, music, and other content indistinguishable from human-made work.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <form>
+        <input type="text" placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<footer>
+    &copy; 2026 AI World. All rights reserved.
+</footer>
+
+</body>
+</html>
