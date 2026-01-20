@@ -1,3 +1,4 @@
+from pathlib import Path
 import time
 import mediapipe as mp
 from mediapipe.tasks import python
@@ -6,11 +7,12 @@ from mediapipe.tasks.python import vision
 class HandTracker:
     def __init__(self, model_path):
         self.result = None
+        model_path = Path(__file__).resolve().parents[2] / "models" / "hand_landmarker.task"
 
         def callback(result, image, timestamp_ms):
             self.result = result
 
-        base = python.BaseOptions(model_asset_path=model_path)
+        base = python.BaseOptions(model_asset_path=str(model_path))
         options = vision.HandLandmarkerOptions(
             base_options=base,
             running_mode=vision.RunningMode.LIVE_STREAM,

@@ -3,6 +3,7 @@ import cv2
 class Webcam:
     def __init__(self, index=0):
         self.cap = cv2.VideoCapture(index)
+        
 
     def read(self):
         ret, frame = self.cap.read()
